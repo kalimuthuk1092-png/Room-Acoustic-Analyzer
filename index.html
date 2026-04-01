@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Room Acoustic Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <main class="card">
+    <header class="card__header">
+      <div class="logo-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="3" fill="currentColor"/>
+          <path d="M20 20 Q10 10 5 20 Q10 30 20 20" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <path d="M20 20 Q30 10 35 20 Q30 30 20 20" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <ellipse cx="20" cy="20" rx="12" ry="8" stroke="currentColor" stroke-width="1" fill="none" opacity="0.3" transform="rotate(-20 20 20)"/>
+          <ellipse cx="20" cy="20" rx="17" ry="11" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.15" transform="rotate(20 20 20)"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="card__title">Room Acoustic Analyzer</h1>
+        <p class="card__subtitle">RT60 via Sabine's Formula</p>
+      </div>
+    </header>
+
+    <section class="input-section">
+      <h2 class="section-label">Room Dimensions <span class="unit-tag">meters</span></h2>
+      <div class="dim-grid">
+        <div class="field">
+          <label for="length">Length</label>
+          <input type="number" id="length" placeholder="e.g. 6" min="0.1" step="0.1" />
+        </div>
+        <div class="field">
+          <label for="width">Width</label>
+          <input type="number" id="width" placeholder="e.g. 4" min="0.1" step="0.1" />
+        </div>
+        <div class="field">
+          <label for="height">Height</label>
+          <input type="number" id="height" placeholder="e.g. 3" min="0.1" step="0.1" />
+        </div>
+      </div>
+
+      <div class="field field--full">
+        <h2 class="section-label">Surface Material</h2>
+        <div class="select-wrapper">
+          <select id="material">
+            <option value="0.02">Concrete &mdash; α 0.02</option>
+            <option value="0.10">Wood &mdash; α 0.10</option>
+            <option value="0.40">Curtains &mdash; α 0.40</option>
+            <option value="0.60">Carpet &mdash; α 0.60</option>
+          </select>
+          <span class="select-arrow">&#9660;</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="error-msg" class="error-msg" aria-live="polite"></div>
+
+    <button class="btn-analyze" id="analyzeBtn" onclick="analyze()">
+      <span class="btn-text">Analyze Room</span>
+      <span class="btn-ripple"></span>
+    </button>
+
+    <section class="result-section" id="resultSection" hidden>
+      <div class="result-divider"></div>
+      <div class="result-grid">
+        <div class="result-card">
+          <span class="result-label">RT60</span>
+          <span class="result-value" id="rt60Value">—</span>
+          <span class="result-unit">seconds</span>
+        </div>
+        <div class="result-card result-card--quality">
+          <span class="result-label">Acoustic Quality</span>
+          <span class="result-quality" id="qualityLabel">—</span>
+        </div>
+      </div>
+      <div class="formula-trace" id="formulaTrace"></div>
+    </section>
+  </main>
+
+  <footer class="footer">Sabine&rsquo;s Equation &bull; RT60 = 0.161 &times; V / A</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
